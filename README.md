@@ -15,6 +15,8 @@ self-contained executable; nothing else (no .NET, Node or Python) needs to be in
 | Install script | Windows | `irm https://raw.githubusercontent.com/pixionco/lumin/master/install.ps1 \| iex` | ![release](https://img.shields.io/github/v/release/pixionco/lumin) |
 | Homebrew | macOS, Linux | `brew install pixionco/tap/lumin-cli` | ![release](https://img.shields.io/github/v/release/pixionco/lumin) |
 | Scoop | Windows | `scoop bucket add pixionco https://github.com/pixionco/scoop-bucket`, then `scoop install pixionco/lumin-cli` | ![scoop](https://img.shields.io/scoop/v/lumin-cli?bucket=https://github.com/pixionco/scoop-bucket) |
+| winget | Windows | `winget install --id Pixion.Lumin.Cli --exact` | ![winget](https://img.shields.io/winget/v/Pixion.Lumin.Cli) |
+| Chocolatey | Windows | `choco install lumin-cli` | ![chocolatey](https://img.shields.io/chocolatey/v/lumin-cli) |
 | GitHub Action | CI | `uses: pixionco/lumin@v1` ([below](#github-actions)) | ![release](https://img.shields.io/github/v/release/pixionco/lumin) |
 | Manual | all | [Releases](https://github.com/pixionco/lumin/releases) + `SHA256SUMS` | ![release](https://img.shields.io/github/v/release/pixionco/lumin) |
 
@@ -50,8 +52,20 @@ scoop bucket add pixionco https://github.com/pixionco/scoop-bucket
 scoop install pixionco/lumin-cli
 ```
 
-A package manager owns its install, so update with it (`brew upgrade lumin-cli`, `scoop update lumin-cli`, ...);
-`lumin upgrade` prints the right command.
+**winget** (Windows):
+
+```powershell
+winget install --id Pixion.Lumin.Cli --exact
+```
+
+**Chocolatey** (Windows, admin shell):
+
+```powershell
+choco install lumin-cli
+```
+
+A package manager owns its install, so update with it (`brew upgrade lumin-cli`, `scoop update lumin-cli`,
+`winget upgrade Pixion.Lumin.Cli`, `choco upgrade lumin-cli`); `lumin upgrade` prints the right command.
 
 **Manually:** download the archive for your platform from [Releases](https://github.com/pixionco/lumin/releases),
 check it against `SHA256SUMS` and put `lumin` (`lumin.exe`) on your `PATH`. Windows binaries are code-signed by
