@@ -1,6 +1,5 @@
 name: Test
 
-# Only installer changes and releases can break installing; a weekly run catches runner image drift.
 on:
   push:
     branches: [master]
@@ -10,8 +9,6 @@ on:
   release:
     types: [published]
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
