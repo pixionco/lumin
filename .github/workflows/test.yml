@@ -3,13 +3,19 @@ name: Test
 on:
   push:
     branches: [master]
+    paths: [install.sh, install.ps1, action.yml, .gitattributes, .github/workflows/test.yml]
   pull_request:
+    paths: [install.sh, install.ps1, action.yml, .gitattributes, .github/workflows/test.yml]
+  release:
+    types: [published]
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint:
@@ -29,7 +35,6 @@ jobs:
 
   # Installs the latest release with each installer; skipped until the first release exists.
   install:
-    needs: lint
     strategy:
       fail-fast: false
       matrix:
